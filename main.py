@@ -52,6 +52,10 @@ def main(argv: list[str]) -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
     target = out_dir / "entry.txt"
     target.write_text(COMPLAINT, encoding="utf-8")
+    written = target.read_text(encoding="utf-8")
+    if written != COMPLAINT:
+        print(f"verification failed: {target} does not match", file=sys.stderr)
+        return 1
     print(f"wrote {target} ({len(COMPLAINT)} chars, {word_count(COMPLAINT)} words)")
     return 0
 
